@@ -50,9 +50,9 @@ require (
 replace github.com/itsnotyoutoday/squatClientDaemon => ../squatClientDaemon
 
 require (
-	github.com/itsnotyoutoday/cmcp/go v0.0.0-00010101000000-000000000000
+	github.com/itsnotyoutoday/cmcp/sdks/go v0.0.0-00010101000000-000000000000
 	gopkg.in/yaml.v3 v3.0.1
 )
 
 // cmcp is not on GitHub yet: resolve it from the sibling directory (CI needs it checked out next to this repo).
-replace github.com/itsnotyoutoday/cmcp/go => ../cmcp/go
+replace github.com/itsnotyoutoday/cmcp/sdks/go => ../cmcp/sdks/go

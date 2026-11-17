@@ -6,8 +6,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/itsnotyoutoday/cmcp/go/msg"
-	cs "github.com/itsnotyoutoday/cmcp/go/session"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/msg"
+	cs "github.com/itsnotyoutoday/cmcp/sdks/go/session"
 	"github.com/itsnotyoutoday/squatClientDaemon/pkg/engine"
 	"github.com/itsnotyoutoday/squatclient/internal/config"
 )

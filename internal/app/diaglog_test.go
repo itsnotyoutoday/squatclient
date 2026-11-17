@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/itsnotyoutoday/cmcp/go/msg"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/msg"
 	"github.com/itsnotyoutoday/squatclient/internal/config"
 	"github.com/itsnotyoutoday/squatclient/internal/secrets"
 )

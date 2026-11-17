@@ -1,7 +1,7 @@
 package app
 
 import (
-	"github.com/itsnotyoutoday/cmcp/go/audio"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/audio"
 	"net/http"
 	"net/http/httptest"
 	"os"
