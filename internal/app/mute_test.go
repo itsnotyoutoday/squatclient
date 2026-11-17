@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/itsnotyoutoday/cmcp/go/msg"
+	"github.com/itsnotyoutoday/cmcp/sdks/go/msg"
 	"github.com/itsnotyoutoday/squatClientDaemon/pkg/testutil/fakemush"
 
 	"github.com/itsnotyoutoday/squatclient/internal/config"
