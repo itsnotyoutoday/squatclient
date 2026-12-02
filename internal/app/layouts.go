@@ -1,7 +1,6 @@
 package app
 
 import (
-	"fmt"
 	"path/filepath"
 	"time"
 
@@ -68,24 +67,17 @@ func (s *Service) watchLayouts() {
 	go func() {
 		t := time.NewTicker(time.Second)
 		defer t.Stop()
-		last := ""
+		last, started := "", false
 		for {
 			select {
 			case <-s.ctx.Done():
 				return
 			case <-t.C:
-				l, err := s.layoutMgr().List()
-				if err != nil {
-					continue
-				}
-				sig := ""
-				for _, x := range l {
-					sig += x.ID + x.Hash + "|"
-				}
-				if last != "" && sig != last {
+				sig := dirSig(s.layoutMgr().Dir())
+				if started && sig != last {
 					s.emit("layouts-changed", struct{}{})
 				}
-				last = sig
+				last, started = sig, true
 			}
 		}
 	}()
@@ -129,24 +121,17 @@ func (s *Service) watchThemes() {
 	go func() {
 		t := time.NewTicker(time.Second)
 		defer t.Stop()
-		last := ""
+		last, started := "", false
 		for {
 			select {
 			case <-s.ctx.Done():
 				return
 			case <-t.C:
-				l, err := s.themeMgr().List()
-				if err != nil {
-					continue
-				}
-				sig := ""
-				for _, x := range l {
-					sig += fmt.Sprintf("%s:%s:%d|", x.ID, x.File, x.Modified)
-				}
-				if last != "" && sig != last {
+				sig := dirSig(s.themeMgr().Dir())
+				if started && sig != last {
 					s.emit("themes-changed", struct{}{})
 				}
-				last = sig
+				last, started = sig, true
 			}
 		}
 	}()

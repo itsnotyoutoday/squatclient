@@ -188,3 +188,28 @@ describe('calm', () => {
     expect(slot.calmNow).toBeCloseTo(0.6, 2);
   });
 });
+
+describe('frame loop', () => {
+  it('stops once nothing needs frames (no scenes left) and tells frame listeners each frame it drew', () => {
+    const queue: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => { queue.push(f); return queue.length; });
+    vi.stubGlobal('cancelAnimationFrame', () => undefined);
+    try {
+      const rt = new GfxRuntime();
+      const seen = vi.fn();
+      const off = rt.onFrame(seen);
+      rt.start();
+      expect(queue).toHaveLength(1);
+      queue.shift()!(16);
+      expect(seen).toHaveBeenCalledTimes(1);
+      expect(queue).toHaveLength(0); // idle: no frame is re-armed
+      rt.start(); // restarts on demand
+      expect(queue).toHaveLength(1);
+      off();
+      queue.shift()!(32);
+      expect(seen).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});

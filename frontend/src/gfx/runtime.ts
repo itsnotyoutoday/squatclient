@@ -61,6 +61,13 @@ export class GfxRuntime {
   private raf = 0;
   private running = false;
   private last = 0;
+  private frameSubs = new Set<() => void>();
+
+  /** Called after every frame the loop draws; nothing is called while the loop is idle. */
+  onFrame(f: () => void): () => void {
+    this.frameSubs.add(f);
+    return () => this.frameSubs.delete(f);
+  }
 
   // ------------------------------------------------------------------ ops
   slot(id: string): Slot {
@@ -251,8 +258,9 @@ export class GfxRuntime {
       if (!slot.scene.cfg.open) continue;
       if (this.tick(slot, dt, now)) alive = true;
     }
-    if (alive || this.slots.size === 0) this.raf = requestAnimationFrame(this.frame);
-    else this.running = false;
+    this.frameSubs.forEach((f) => f());
+    if (alive) this.raf = requestAnimationFrame(this.frame);
+    else { this.running = false; this.raf = 0; }
   };
 
   /** True when this scene keeps needing frames. */

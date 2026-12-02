@@ -5,7 +5,7 @@ go 1.24
 require (
 	github.com/creack/pty v1.1.24
 	github.com/evanw/esbuild v0.25.5
-	github.com/itsnotyoutoday/gtfparser v0.0.10
+	github.com/itsnotyoutoday/gtfparser v0.0.13
 	github.com/wailsapp/wails/v2 v2.10.2
 )
 

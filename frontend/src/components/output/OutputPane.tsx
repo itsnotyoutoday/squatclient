@@ -12,6 +12,7 @@ import { useSearchHighlights } from '../search/search-state';
 import { useControllerRef } from '../../state/controller-context';
 
 const OVERSCAN = 20;
+const EMPTY_HIGHLIGHTS: readonly HighlightRange[] = [];
 
 export function OutputPane({ sessionId }: { sessionId: string }) {
   const controller = useControllerRef();
@@ -159,7 +160,6 @@ export function OutputPane({ sessionId }: { sessionId: string }) {
 
   const items = virtualizer.getVirtualItems();
   const style = { height: `${virtualizer.getTotalSize()}px` };
-  const empty: readonly HighlightRange[] | undefined = undefined;
 
   return (
     <div className="output-wrap">
@@ -192,7 +192,7 @@ export function OutputPane({ sessionId }: { sessionId: string }) {
                   theme={theme}
                   opts={opts}
                   timestamps={timestamps}
-                  highlights={highlights?.get(line.seq) ?? empty}
+                  highlights={highlights?.get(line.seq) ?? EMPTY_HIGHLIGHTS}
                 />
               </div>
             );

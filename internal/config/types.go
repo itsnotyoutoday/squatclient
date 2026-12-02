@@ -127,8 +127,8 @@ type Settings struct {
 
 	// ShowGagged shows lines TinyFugue gagged (tf-squatterd sessions) instead of hiding them.
 	ShowGagged bool `json:"showGagged"`
-	// LocalEcho shows what you type in the output (off by default). A world can override it (World.LocalEcho); /localecho in a session changes that
-	// session only, and a CONNECT hook (/def -hCONNECT = /localecho off in startup.tf) works too. With a squatter the echo comes back from it.
+	// LocalEcho shows what you type in the output (off by default). A world can override it (World.LocalEcho); TinyFugue's %kecho (/kecho,
+	// /set kecho) changes it for every session, and wins over the settings once set. With a squatter the echo comes back from it.
 	LocalEcho bool `json:"localEcho"`
 	// TFHideQueries sends TinyFugue (admin devices, squat_scripts on) a small script that keeps SquatClient's own
 	// queries (Object Editor, game type detection) off TinyFugue's screen. On by default.
