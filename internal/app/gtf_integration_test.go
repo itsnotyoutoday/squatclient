@@ -91,7 +91,7 @@ func startGTF(t *testing.T, extra ...string) *gtfProc {
 		}
 		_ = tty.Close()
 	})
-	g.waitFor(`Type .?/quit.? to quit gtf`, 15*time.Second)
+	g.waitFor(`Type .?/quit.? to quit (?:gtf|wpmu)`, 15*time.Second) // gtf was renamed wpmu
 	return g
 }
 
@@ -166,10 +166,11 @@ func (g *gtfProc) deviceID(role string) string {
 
 func (g *gtfProc) port() int {
 	g.t.Helper()
-	// /squatter prints the listen address
+	// /squatter prints the listen address: host:port, or "every interface, port N" (the default bind,
+	// which includes loopback)
 	from := g.mark()
 	g.type_("/squatter")
-	m := g.waitForAfter(from, `(?:127\.0\.0\.1|localhost|\[::1\]):(\d{4,5})`, 10*time.Second)
+	m := g.waitForAfter(from, `(?:(?:127\.0\.0\.1|localhost|\[::1\]):|every interface, port )(\d{4,5})`, 10*time.Second)
 	p, _ := strconv.Atoi(m[1])
 	return p
 }
