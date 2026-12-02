@@ -78,14 +78,9 @@ function SceneCanvas({ rt, id, store, session }: { rt: GfxRuntime; id: string; s
       rt.onMessage?.('error', `Graphics need WebGL2 (${e}); they were closed.`);
       rt.closeScene(id);
     }
-    const size = (): void => rt.resize(id, box.clientWidth, box.clientHeight, window.devicePixelRatio || 1);
-    const ro = new ResizeObserver(size);
-    ro.observe(box);
-    size();
-    // every frame: follow the (possibly animated) text port, cut the hole, and tell the text where to sit
-    let raf = 0;
+    // after each frame the runtime draws (and on resize): follow the (possibly animated) text port, cut the hole, and tell
+    // the text where to sit. An idle scene draws no frames, so nothing runs here while nothing moves.
     const follow = (): void => {
-      raf = requestAnimationFrame(follow);
       if (cfg.dock !== 'full' || !(portNodeOf(cfg) || Array.isArray(cfg.port))) { store.set(null); return; }
       const arr = portArray(portNodeOf(cfg) ? slot.scene.get(portNodeOf(cfg)!) : undefined, cfg.port);
       const b = { w: box.clientWidth, h: box.clientHeight };
@@ -100,7 +95,14 @@ function SceneCanvas({ rt, id, store, session }: { rt: GfxRuntime; id: string; s
         store.set(null);
       }
     };
-    follow();
+    const size = (): void => {
+      rt.resize(id, box.clientWidth, box.clientHeight, window.devicePixelRatio || 1);
+      follow();
+    };
+    const ro = new ResizeObserver(size);
+    ro.observe(box);
+    size();
+    const offFrame = rt.onFrame(follow);
     // pointer: the canvas never takes events (so the text pane keeps wheel, selection, links); the scene gets only what
     // falls outside the text port and hits one of its interactive objects
     const pt = (t: 'move' | 'down' | 'up') => (ev: PointerEvent): void => {
@@ -121,7 +123,7 @@ function SceneCanvas({ rt, id, store, session }: { rt: GfxRuntime; id: string; s
     return () => {
       alive = false;
       canvas.removeEventListener('webglcontextlost', onLost);
-      cancelAnimationFrame(raf);
+      offFrame();
       for (const [n, f] of handlers) window.removeEventListener(n, f as EventListener, true);
       document.documentElement.style.cursor = '';
       ro.disconnect();

@@ -7,6 +7,7 @@ import { cell, entries } from './widgets';
 
 type Send = (path: string, event: string, value?: unknown) => void;
 const str = (v: unknown): string => (v === null || v === undefined || typeof v === 'object' ? '' : String(v));
+const EMPTY_CHILDREN: readonly CmcpNode[] = [];
 
 const columnsOf = (v: unknown): { key: string; title: string }[] =>
   Array.isArray(v)
@@ -126,7 +127,7 @@ function Node({ n, send, readonly }: { n: CmcpNode; send: Send; readonly: boolea
     }
   }
   const text = str(n.props.text);
-  const kids = n.children ?? [];
+  const kids = n.children ?? EMPTY_CHILDREN;
   if (!text && kids.length === 0) return null;
   const style = str(n.props.style);
   const row = n.layout?.dir === 'row';

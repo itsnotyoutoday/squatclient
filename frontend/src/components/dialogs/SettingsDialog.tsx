@@ -355,7 +355,7 @@ export function SettingsDialog() {
               {check(
                 'localEcho',
                 'Show what I type (local echo)',
-                "(a world can override it in its settings; /localecho changes one session; with a squatter it hides your own echo and the squatter's keyboard)",
+                "(a world can override it in its settings; /kecho changes it everywhere; with a squatter it hides your own echo and the squatter's keyboard)",
               )}
               {check('pauseOnScroll', 'Pause output when scrolled up')}
               {check(

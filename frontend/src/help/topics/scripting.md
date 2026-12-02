@@ -32,12 +32,14 @@ Put commands in a file named `startup.tf` in the SquatClient configuration folde
 A setting you want on every connection belongs in `startup.tf`, in a `CONNECT` hook, exactly as in TinyFugue:
 
 ```
-/def -F -hCONNECT = /localecho off
+/def -F -hCONNECT = /kecho on
 ```
 
 The hook runs when a connection opens, and also when SquatClient attaches to a game connection that a squatter (TinyFugue or gtf) already holds. In that second case anything the hook tries to send to the game is discarded, so a login macro cannot log in twice. Add `-w<world>` to limit a hook to one world. When several hooks match one event at the same priority, TinyFugue runs only one of them, chosen at random, unless they are fall-through macros (`-F`), so use `-F` for hooks that should all run.
 
-Local echo (whether what you type appears in the output) can also be set without a script: Settings, "Show what I type", and a "Local echo" choice in each world's settings. `/localecho on` or `/localecho off` changes the open session only and wins over the settings until it ends. Through a squatter, `/localecho off` hides your own echo and the squatter's keyboard (`[tf]`), and still shows what other devices type.
+Whether what you type appears in the output can also be set without a script: Settings, "Show what I type", and a "Local echo" choice in each world's settings. In scripts it is TinyFugue's `kecho` variable: `/kecho on`, `/kecho off` or `/set kecho=on`. Like any TinyFugue variable it applies to every session, and once set it wins over the settings. Through a squatter, `kecho` off hides your own echo and the squatter's keyboard (`[tf]`), and still shows what other devices type.
+
+`/localecho on` and `/localecho off` are something else, as in TinyFugue: they ask the game whether it or the client echoes your typing (TELNET ECHO). `/localecho off` asks the game to echo, which is what a password prompt does (the input line then hides what you type); `/localecho on` asks it to stop. The library uses it at telnet `password:` prompts. A session through a squatter cannot ask yet.
 
 ## The reference
 

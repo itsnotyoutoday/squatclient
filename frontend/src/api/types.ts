@@ -203,7 +203,7 @@ export interface Settings {
   autoReconnectSquatters: boolean;
   /** TinyFugue squatters: show lines TinyFugue's /gag hid (they are marked, not removed). */
   showGagged: boolean;
-  /** Show what you type in the output (off by default). A world can override it; /localecho changes one session. */
+  /** Show what you type in the output (off by default). A world can override it; /kecho (TinyFugue's kecho) changes it everywhere. */
   localEcho: boolean;
   /** Send TinyFugue (admin devices, squat_scripts on) a script that keeps SquatClient's own queries off its screen. */
   tfHideQueries: boolean;
