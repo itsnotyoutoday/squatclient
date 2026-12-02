@@ -23,6 +23,30 @@ function runClass(r: HlRun): string | undefined {
   return c.length ? c.join(' ') : undefined;
 }
 
+// Picture rows (text art: upper/lower half blocks, full blocks and coloured padding) must tile with no gaps, as in a
+// terminal. In a DOM line taller than the font's glyph box, a span's background covers only the glyph box and the
+// font's ▀ covers half of that, so the picture shows a stripe between rows. Such runs are drawn as boxes exactly one
+// line tall (1lh), painted from the run's colours; the characters stay (transparent) so selection and copy still work.
+const BLOCK_RUN = /^(?:▀+|▄+|█+| +)$/;
+
+function blockStyle(r: HlRun): CSSProperties | undefined {
+  if (r.link || r.hl || !BLOCK_RUN.test(r.text)) return undefined;
+  const ch = r.text[0];
+  const fg = r.fg ?? 'currentColor';
+  const bg = r.bg ?? 'transparent';
+  let background: string;
+  if (ch === ' ') {
+    if (!r.bg) return undefined; // plain spaces: nothing to fill
+    background = r.bg;
+  } else if (ch === '█') background = fg;
+  else if (ch === '▀') background = `linear-gradient(to bottom, ${fg} 50%, ${bg} 50%)`;
+  else background = `linear-gradient(to bottom, ${bg} 50%, ${fg} 50%)`;
+  // the glyphs are hidden with text-fill, not color, so that currentColor (a run without its own fg) keeps the line's colour
+  const st: CSSProperties = { display: 'inline-block', height: '1lh', verticalAlign: 'top', background, WebkitTextFillColor: 'transparent' };
+  if (r.fg) st.color = r.fg;
+  return st;
+}
+
 export const StyledRuns = memo(function StyledRuns({ runs }: { runs: readonly HlRun[] }) {
   if (runs.length === 0) return <br />;
   return (
@@ -43,7 +67,7 @@ export const StyledRuns = memo(function StyledRuns({ runs }: { runs: readonly Hl
             {r.text}
           </a>
         ) : (
-          <span key={i} className={runClass(r)} style={runStyle(r)}>
+          <span key={i} className={runClass(r)} style={blockStyle(r) ?? runStyle(r)}>
             {r.text}
           </span>
         ),

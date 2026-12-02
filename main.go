@@ -27,7 +27,7 @@ var assets embed.FS
 var (
 	buildCommit = "unknown"
 	buildTime   = "unknown"
-	version     = "0.1.0" // the release workflow sets it with -X main.version=...
+	version     = "dev" // set from the git tag with -X main.version=... (Makefile, build-from-head.sh, release workflow)
 )
 
 // The window icon on Linux (Windows and macOS take theirs from the executable and the app bundle,

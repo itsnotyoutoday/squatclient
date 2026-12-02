@@ -1,5 +1,5 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react';
-import { Compartment, EditorState } from '@codemirror/state';
+import { Compartment, EditorState, Transaction } from '@codemirror/state';
 import type { Extension } from '@codemirror/state';
 import {
   EditorView,
@@ -188,7 +188,9 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(function
     };
   }, [lintExt]);
 
-  // controlled value
+  // controlled value. A value set from outside (the attribute loading, a
+  // reload, the %r view switching) is not an edit: kept out of the undo history,
+  // or Cmd-Z walks back past the loaded text to the empty editor.
   useEffect(() => {
     const view = viewRef.current;
     if (!view) return;
@@ -197,6 +199,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(function
       view.dispatch({
         changes: { from: 0, to: cur.length, insert: value },
         selection: { anchor: Math.min(view.state.selection.main.anchor, value.length) },
+        annotations: Transaction.addToHistory.of(false),
       });
     }
   }, [value]);
