@@ -2,6 +2,8 @@
 
 # SquatClient
 
+> **Superseded.** This repository is being retired. Its architecture is superseded by [ADR-0001](https://github.com/itsnotyoutoday/waypointmu/blob/main/docs/adr/0001-waypointmu-architecture.md) of [github.com/itsnotyoutoday/waypointmu](https://github.com/itsnotyoutoday/waypointmu), whose `docs/STRUCTURE.md` is now the frozen structure. The replacement is the WaypointMU Client (desktop) and `wpmu --headless` (in place of squatterd and tf-squatterd). This repository receives bug fixes only until they reach parity.
+
 **A MUD / MUSH / MU\* client where the game can draw its own consoles.**
 
 SquatClient is a desktop client for text games that also speaks **CMCP**, a protocol that lets a game send the
